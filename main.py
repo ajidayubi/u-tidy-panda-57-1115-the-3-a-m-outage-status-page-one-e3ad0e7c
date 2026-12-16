@@ -15,6 +15,9 @@ LINE = (
 
 
 def main():
+    # The gate allows at most 140 characters on one line; guard the
+    # constant so a future edit cannot silently break the entry.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 140, len(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
